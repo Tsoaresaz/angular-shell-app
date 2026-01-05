@@ -1,59 +1,97 @@
-# ShellApp
+# 🧩 Shell App --- Microfrontend Host (Angular 19 + Module Federation)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+Este projeto é o **Shell (Host)** de uma arquitetura **Microfrontend**
+construída com **Angular 19** e **Module Federation (Webpack)**.
 
-## Development server
+O Shell é responsável por **orquestrar, carregar e proteger** os
+microfrontends de forma dinâmica, mantendo cada aplicação
+**independente, escalável e desacoplada**.
 
-To start a local development server, run:
+---
+
+## 🏗️ Arquitetura
+
+Este repositório representa apenas o **Host** da aplicação.
+
+    shell-app (host)
+     ├─ mf-login  → Microfrontend de autenticação
+     └─ mf-home   → Microfrontend de home/dashboard
+
+Cada microfrontend: - Possui seu próprio repositório - Pode ser
+desenvolvido e deployado de forma independente - É carregado
+dinamicamente via Module Federation
+
+---
+
+## 🚀 Tecnologias Utilizadas
+
+- Angular 19
+- Module Federation (Webpack 5)
+- @angular-architects/module-federation
+- Standalone Components
+- Angular Router
+- Guards (Auth / Login)
+- HttpClient + Interceptors
+
+---
+
+## 🎯 Responsabilidades do Shell
+
+O Shell atua como **orquestrador** da aplicação:
+
+- 📦 Carregamento dinâmico de microfrontends
+- 🔐 Controle de autenticação e autorização
+- 🧭 Definição das rotas principais
+- 🌐 Configuração global de HTTP e Interceptors
+- 🎨 Assets globais compartilhados
+
+---
+
+## 🧭 Rotas do Shell
+
+    /login → mf-login
+    /home  → mf-home
+
+- **/login**
+  - Carrega o microfrontend de login
+  - Protegido por `loginGuard`
+- **/home**
+  - Carrega o microfrontend home
+  - Protegido por `authGuard`
+
+---
+
+## ▶️ Como executar o projeto
+
+### Subir os microfrontends
 
 ```bash
-ng serve
+ng serve --port 4201 # mf-login
+ng serve --port 4202 # mf-home
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Subir o Shell
 
 ```bash
-ng generate component component-name
+ng serve --port 4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Acesse:
 
-```bash
-ng generate --help
-```
+    http://localhost:4200
 
-## Building
+---
 
-To build the project run:
+## 📌 Conceitos Aplicados
 
-```bash
-ng build
-```
+- Microfrontend ≠ Lazy Loading
+- Isolamento de injetores
+- Independência de deploy
+- Separação de responsabilidades
+- Arquitetura escalável
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 👨‍💻 Autor
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Thiago Soares
